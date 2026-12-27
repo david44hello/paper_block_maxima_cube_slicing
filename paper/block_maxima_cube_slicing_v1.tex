@@ -1,0 +1,1382 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Products of Cubes Uniquely Maximize the Isotropic Constant Among Convex Bodies Determined by Sup Norms of Sufficiently Large Coordinate Blocks},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\tr}{tr}
+
+\title[Convex bodies determined by sup norms of large coordinate blocks]{Products of Cubes Uniquely Maximize the Isotropic Constant Among Convex Bodies Determined by Sup Norms of Sufficiently Large Coordinate Blocks}
+\author{Dave Goel}
+\subjclass[2020]{Primary 52A23; Secondary 52A40, 60E15, 94A17}
+\keywords{symmetric cube conjecture, sharp slicing conjecture, isotropic constant, unconditional convex bodies, block maxima, Brascamp--Lieb inequality, random midpoint intersections, differential entropy}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25696097}{December 27, 2026, 19:50 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/SCVVS.RKKZW}{mathpreprints.org/SCVVS.RKKZW}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We prove the sharp symmetric slicing bound for convex bodies
+defined by arbitrary convex, coordinatewise downward closed
+constraints on the maximum absolute coordinates of disjoint
+blocks. Each block must have at least an absolute constant
+number of coordinates. Their sizes may differ, and their number
+is unrestricted. The isotropic constant is at most $1/\sqrt{12}$,
+with equality precisely for products of cubes in the blocks. A
+quantitative gain follows from noisy observations of the block
+radii. For arbitrary numbers of sufficiently large blocks we also
+prove that the expected logarithmic deficit of the intersection of
+opposite translates by a random midpoint is at most twice the
+original deficit. Both the gap here and twice the entropy excess
+of the normalized sum over its cube value are bounded below by
+a weighted sum of variances of the permitted radii (each
+normalized to mean one) with a double logarithmic factor of sharp
+order. For a fixed number of sufficiently large equal blocks,
+after normalizing the constraint set so that the product of radii
+is maximized at the all-ones vector, we estimate separately the
+entropy of the normalized sum and the expected log-determinant of
+the conditional covariance of the difference up to an additive
+error depending only on the number of blocks, using the covariance
+of the block radii. Neither the single-coordinate unconditional
+case nor the general symmetric cube conjecture is
+settled.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/SCVVS.RKKZW}{mathpreprints.org/SCVVS.RKKZW} and \href{https://github.com/david44hello/paper_block_maxima_cube_slicing/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-27, 19:50 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25696097}{doi:10.5281/zenodo.25696097} (latest \href{https://doi.org/10.5281/zenodo.25696096}{25696096}) \textperiodcentered{} \href{https://github.com/david44hello/paper_block_maxima_cube_slicing/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_block_maxima_cube_slicing/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+
+For $k\ge1$ let $P\subseteq[0,\infty)^k$ be compact, convex, with nonempty
+interior and closed under coordinatewise decrease within the
+orthant. For integers $m_1,\ldots,m_k\ge1$ define
+\[
+ K=K(P;m_1,\dots,m_k)
+   =\left\{x\in\prod_{j=1}^k\R^{m_j}:
+         (\|x_1\|_\infty,\ldots,\|x_k\|_\infty)\in P\right\},
+ \qquad n=\sum_j m_j.
+\]
+Thus $K$ is an unconditional convex body (when $k=1$, $P$ is a closed interval and $K$ is automatically a cube). We use $\R_+=[0,\infty)$.
+A coordinate box for $P$ means $\prod_j[0,a_j]$ with $a_j>0$,
+corresponding to a product of cubes for $K$. The symmetric cube
+conjecture recalled in \cite[Conjecture~1]{FMS} asks if every
+origin-symmetric convex body has isotropic constant at most
+$1/\sqrt{12}$.
+\begin{itemize}
+\item Theorem~\ref{thm:direct} proves this bound with rigidity
+for the entire class above once $\min_j m_j$ is sufficiently
+large. This threshold is independent of $k$ and $P$. It applies
+even to a single constraint involving all the block maxima, with
+no restriction on how short a nonempty section can be.
+\item Theorem~\ref{thm:midpoint} gives a different comparison
+for $m_1=\dots=m_k=m$ sufficiently large depending only on $k$.
+After normalization, the covariance of the radii gives an additive approximation with error bounded solely in terms of $k$ (uniformly in $P$) to each of two
+quantities arising from intersections of opposite translates.
+We prove the signs also when the approximation is too small to
+dominate the error.
+\item Theorem~\ref{thm:extra} gives a lower bound with no
+restriction on the number of blocks for the normalized sum entropy
+comparison and for the combined random-intersection gap $\mathcal D(K)$ defined below. It allows
+unequal block sizes above an absolute threshold and gives a
+double logarithmic gain of sharp order.
+\end{itemize}
+For $m_j=1$ throughout, the class would contain every unconditional
+convex body. The results here do not cover that case.
+
+Let $X,Y$ be independent uniform points in $K$, $\Sigma=\Cov X$,
+$r_j=\|X_j\|_\infty$ and $b_j$ the largest radius in block $j$
+permitted by $P$ when the other radii are held fixed. Write
+$r,b$ for the corresponding vectors and $r',b'$ for the copies
+from $Y$. Use natural logarithms. With
+$L_K=(\det\Sigma)^{1/(2n)}/|K|^{1/n}$ put
+\[
+ G(K)=-2n\log(\sqrt{12} L_K)=2\log|K|-n\log12-\log\det\Sigma .
+\]
+Use the same definition of $G$ for any convex body of positive
+volume in this dimension, using its uniform covariance.
+Let $s=(X+Y)/2$, $t=(X-Y)/2$, $S=\sqrt2\,\Sigma^{-1/2}s$,
+$T'=\sqrt2\,\Sigma^{-1/2}t$ and write $h$ for differential entropy.
+Following \cite[(4.1)]{Goel2026RI} for the combined decomposition and \cite[(2.1)--(2.2)]{Goel2026LS} for the two named terms, define (writing $A_*(K)=A_*$ and $B_*(K)=B_*$ when the body is emphasized)
+\begin{align*}
+ A_*&=2h(S)-n(1+\log 6)=2h(s)-n-\log\det(3\Sigma),\\
+ B_*&=\E\log\det\Cov(T'\mid S)+n(1-\log2)
+     =n-\log\det\Sigma+\E\log\det\Cov(t\mid s),\\
+ \mathcal D(K)&=2G(K)-\E G((K-s)\cap(K+s))=A_*+B_* .
+\end{align*}
+Indeed given $s$, the difference $t$ is uniform on the indicated
+intersection almost surely, with positive definite conditional
+covariance, and $h(s)+h(t\mid s)=2\log|K|-n\log2$. All terms
+are finite by boundedness of the compactly supported midpoint
+density and boundedness of $G$ in fixed dimension by ellipsoid
+normalization. These quantities are invariant under separate
+positive rescalings of the blocks. They vanish for boxes by the
+triangular midpoint density in one dimension.
+
+Earlier comparisons treat random midpoint intersections near parallelepipeds and under sparse constraints \cite[Sections~2, 6, and~10]{Goel2026RI}, as well as unconditional bodies with long coordinate sections \cite{Goel2026LS}. We require no sparsity, no lower bound on section lengths and no restriction on total volume loss; the direct comparison uses exponential observations whose rates depend on the block radii. For the midpoint comparison we extend the analysis of two coupled blocks in \cite[Section~9]{Goel2026LS} to arbitrary $P$, while rederiving the scalar gain reduction of \cite[Section~7]{Goel2026LS}. The number of blocks is fixed (with equal block sizes)
+only for the auxiliary concentration lemma and the separate
+asymptotics and individual sign of the conditional covariance
+comparison in Sections~\ref{sec:relative} and~\ref{sec:midpoint}.
+
+
+\section{The cube bound for any number of blocks}\label{sec:direct}
+
+In this section scale each block separately so that
+$\E b_i=1$ under the actual uniform law on $K=K(P;m_1,\ldots,m_k)$.
+This preserves $G$ and the class of admissible sets of radii.
+Write $v_i=\Var b_i$ in this normalization. Thus the variance
+uses the permitted radius, even though each observation below
+uses the realized radius.
+
+\begin{theorem}\label{thm:direct}
+There are absolute constants $c>0$ and $m_0\ge 2$ such that
+\begin{equation}\label{eq:direct}
+ \min_i m_i\ge m_0\quad\Longrightarrow\quad
+ G(K)\ge c\sum_{i=1}^k m_i\log(m_i)\,v_i .
+\end{equation}
+In particular $G(K)\ge0$ in this range, with equality precisely
+when $P$ is a coordinate box.
+\end{theorem}
+
+The main point is the uniformity in both $k$ and $P$.
+We observe exponential random variables whose rates are the actual
+block radii. We bound how fast these observations can determine
+the permitted radii and how much information each new observation
+contributes while these radii are still uncertain. A tail estimate
+relative to $v_i$ keeps the argument uniform even for bodies
+arbitrarily close to boxes. In this section $c,C$ denote positive
+absolute constants that may change between uses.
+
+\subsection*{The information budget}
+
+Use $X_{\hat i}$ to denote all blocks except $X_i$. Given those
+blocks, $X_i$ is uniform on a cube of radius $b_i$, so
+$r_i=b_i T_i$ with $T_i$ independent of $X_{\hat i}$ and
+$\Pr(T_i\le x)=x^{m_i}$ for $0\le x\le1$. The density of $r$
+on $P$ is proportional to $\prod_i r_i^{m_i-1}$.
+The dual total correlation of the blocks is
+\[
+                    D_*=h(X)-\sum_i h(X_i\mid X_{\hat i}).
+\]
+The conditional entropy in the sum is $m_i\E\log(2b_i)$.
+The covariance of $X$ is diagonal, with entries $\E b_i^2/3$
+in block $i$. It follows that
+\begin{equation}\label{eq:directcost}
+     G(K)=2D_*-\sum_i m_i\big(\log\E b_i^2-2\E\log b_i\big).
+\end{equation}
+
+Given $X$, take independent exponential observations in a fixed
+finite order, each observation in block $i$ having density
+$r_i e^{-r_i z}$ for $z>0$. Write $Z_i$ for the list in block
+$i$ and $Z$ for all observations. Then
+\begin{equation}\label{eq:directchain}
+ D_*\ge h(Z)-\sum_i h(Z_i\mid X_{\hat i})
+       =\sum_{\text{observations in order}}
+                          I(Z_{\rm new};X_{\hat i}\mid\mathcal F),
+\end{equation}
+where $i$ is the block of the new observation and $\mathcal F$
+denotes the preceding observations. Indeed subtracting the middle
+expression from $D_*$ gives
+$h(X\mid Z)-\sum_i h(X_i\mid X_{\hat i},Z)\ge0$, using conditional
+independence of the channels and the entropy chain rule.
+For the equality, given $X_{\hat i}$ the past observations in
+the other blocks are redundant for predicting the new observation
+from its own block's past. All entropies used here are finite for
+$m_i>2$. The original law and its marginals have bounded densities
+and compact support. Observations have finite second moments
+by integrability of $r_i^{-2}$ under the radius law and finite
+conditional entropies given $X$ by integrability of $\log r_i$.
+The Gaussian entropy bound and conditioning give finiteness
+also for the intermediate observation entropies.
+
+\subsection*{Variance retained by a batch of observations}
+
+If $q_i$ observations with sum $\lambda_i$ have been made in
+block $i$, then the conditional density of the radii on $P$ is
+proportional to
+\[
+                    \prod_i r_i^{m_i+q_i-1}e^{-\lambda_i r_i}.
+\]
+In this conditional law we use the Brascamp--Lieb variance bound
+\begin{equation}\label{eq:directBL}
+          \Var g\le\E\sum_i\frac{(r_i\partial_i g)^2}{m_i+q_i-1}
+\end{equation}
+for bounded functions smooth on the open positive orthant.
+For completeness restrict first to $r_i\ge\epsilon>0$ for all
+$i$. The negative log density $V$ in this convex domain has
+diagonal Hessian with entries $(m_i+q_i-1)/r_i^2$. Put
+$A=\nabla g^\top(\nabla^2 V)^{-1}\nabla g$. For $\delta>0$,
+\[
+                V(r)+u g(r)+u^2(A(r)+\delta)/2
+\]
+is jointly convex for sufficiently small $|u|$, by the strictly
+positive Schur complement at zero and compactness.
+Pr\'ekopa's theorem applied to the exponential of its negative,
+extended by zero outside the domain in $r$, gives
+$\Var g\le\E A+\delta$ by taking the second derivative of
+the log integral at zero. Let $\delta,\epsilon$ decrease to zero
+to obtain \eqref{eq:directBL}.
+
+Take $l_i=\lfloor m_i/2\rfloor$. In each batch sample $l_i$ new
+observations for every $i$, in any fixed order. For a bounded
+function $F$ of the radii write $v(j)$ for its average conditional
+variance after $j$ complete batches. We claim
+\begin{equation}\label{eq:directretain}
+                   v(j)\ge\frac1{1+j}\Var F .
+\end{equation}
+Condition on the past at the start of batch $j+1$, so
+$q_i=j l_i$. Let $U$ be the new batch. For a bounded test
+$f(U)$ put $g(r)=\E[f(U)\mid r]$ in this conditional law.
+We may differentiate the exponential densities locally on positive
+rates by exponential domination. The derivative $r_i\partial_i g$
+equals the conditional covariance of $f$ with
+$l_i-r_i\sum_{a=1}^{l_i}U_{ia}$ given $r$. These centered scores
+are conditionally orthogonal with variances $l_i$.
+Bessel's inequality and \eqref{eq:directBL} give
+\[
+  \Var g\le\left(\max_i\frac{l_i}{m_i-1+j l_i}\right)
+                    \E\Var(f\mid r)\le\frac1{1+j}\E\Var(f\mid r).
+\]
+By total variance, $\Var g\le\Var f/(2+j)$.
+Also $\Cov(F,f)=\Cov(F,g)$. Taking $f$ to be the conditional
+mean of $F$ given $U$ in the current law yields
+$(\Var f)^2\le\Var F\Var g$ by Cauchy--Schwarz.
+The variance reduction is therefore at most $1/(2+j)$ of the
+current variance. Averaging and iterating gives
+\eqref{eq:directretain}. At any point during batch $j+1$ the
+average conditional variance is at least $\Var F/(2+j)$ by
+comparison with the end of the batch.
+
+\subsection*{Tails relative to the variance}
+
+Fix a block and abbreviate $m=m_i$, $B=b_i$, $v=v_i$ and
+$\delta=m^{-1/3}$. For all sufficiently large $m$ we have
+\begin{equation}\label{eq:directtail}
+ v\le C/m,\qquad
+ \E\left[\mathbf1_{\{|B-1|>\delta\}}
+             \big((B-1)^2+|\log B|\big)\right]\le C e^{-c m^{1/6}}v .
+\end{equation}
+If $v=0$ this is immediate. Otherwise, applying
+\eqref{eq:directBL} before any observations gives
+$\Var r_i\le\E r_i^2/(m-1)$. Since $\E r_i=m/(m+1)$ we obtain
+$\Var r_i\le C/m$, and hence $v\le C/m$ by $r_i=B T_i$.
+
+The survival function of $B$ under the actual law is log-concave.
+Indeed the permitted radius is a concave function on the projection
+omitting block $i$ by convexity of $K$. Apply Brunn--Minkowski to
+its superlevel sets in $K$. At $1-2\sqrt v$ the survival is at
+least $3/4$ and at $1+2\sqrt v$ it is at most $1/4$.
+Continuing the logarithmic secant, with the zero tail case immediate,
+gives
+\[
+                  \Pr(B>1+x\sqrt v)\le C e^{-cx}\qquad(x\ge0).
+\]
+Integrate this bound for $x\ge\delta/\sqrt v\ge c m^{1/6}$,
+using $\log B\le B-1\le (B-1)^2/\delta$ on the upper tail.
+This gives its part of \eqref{eq:directtail}.
+
+For the lower tail, write $S_0(x)$ for the survival of $B$ under
+\emph{uniform probability on the projection} omitting block $i$.
+It too is log-concave. By slicing, the density $f$ of $r_i$ is
+proportional to $x^{m-1}S_0(x)$, hence log-concave. For large
+$m$ it is nondecreasing up to $z=1-\delta/4$. Otherwise it would
+be nonincreasing on $[z,\infty)$, so the mass on
+$[1-\delta/4,1-\delta/8]$ would be at least half that on
+$[1-\delta/8,1+\delta/8]$. This contradicts the mean and variance
+of $r_i$ by Chebyshev's inequality.
+
+On the interior of the positive survival interval let
+$h_0=-(\log S_0)'$, nonnegative and nondecreasing almost everywhere.
+The monotonicity of $f$ up to $z$ gives $h_0\le(m-1)/z$ almost
+everywhere below $z$, by approaching $z$ from the left.
+The actual law of $B$ reweights its projection law proportionally
+to $B^m$. Thus below the maximum its density is proportional to
+$x f(x)h_0(x)$, since $\log S_0$ is locally absolutely continuous
+in the interior and $B>0$ almost surely.
+
+For $0<x\le1-\delta$ put $y=x+\delta/4$. Throughout $[x,y]$
+we have almost everywhere
+\[
+ \frac{d}{da}\log(a^m S_0(a))
+       \ge\frac m a-\frac{m-1}z\ge\frac{m\delta}{2a}.
+\]
+Consequently the actual density of $B$ at $x$ is at most
+$(x/y)^{m\delta/2}$ times that at $y$, almost everywhere.
+Even multiplied by $1+|\log x|$, this factor is bounded by
+$C e^{-c m\delta^2}$ since $\log(y/x)=\int_x^y t^{-1}\,dt\ge y-x=\delta/4$ (as $y<1$) and
+$y\ge\delta/4$. Integrate and use that the translated interval
+has actual mass at most $16v/(9\delta^2)$ by $1-y\ge3\delta/4$.
+This proves \eqref{eq:directtail}. In particular, by Taylor
+on the central interval and \eqref{eq:directtail} outside it,
+$\E(B-1-\log B)\le C v$. Restoring arbitrary block scales gives
+\begin{equation}\label{eq:directlog}
+          -\E\log\left(\frac{b_i}{\E b_i}\right)
+                  \le C\Var\left(\frac{b_i}{\E b_i}\right).
+\end{equation}
+
+\subsection*{Information from a single additional observation}
+
+Return to $\E B=1$. In block $i$ we use the observations in
+batches $1\le j+1\le\lfloor m^{1/4}\rfloor$.
+For a new observation in one of these batches let $q$ be the
+number of preceding observations in this block and $\lambda$
+their sum. Thus $q\le m^{5/4}$. The event
+$\mathcal T=\{|\lambda-q|\le m/8\}$ is known from the past, and
+\begin{equation}\label{eq:directsum}
+         \E[(B-1)^2\mathbf1_{\mathcal T^c}]
+                               \le C e^{-c m^{1/6}}v .
+\end{equation}
+Indeed given $B$, the sum has the law of $\Gamma_q/(B T_i)$
+for a sum $\Gamma_q$ of $q$ independent unit rate exponentials
+independent of $T_i$. For $|B-1|\le\delta$, $T_i\ge1-\delta$
+and $|\Gamma_q-q|\le m/32$, the event $\mathcal T$ holds
+for large $m$ since $m^{5/4}\delta=o(m)$. The excluded probability
+given a central $B$ is exponentially small by the law of $T_i$
+and, for $q>0$,
+\[
+             \Pr(|\Gamma_q-q|>m/32)\le
+                         2\exp(-c\min(m^2/q,m)).
+\]
+This follows from $\E e^{u(\Gamma_q-q)}\le e^{qu^2}$ for
+$|u|\le1/2$ by the exponential Markov bound. For $q=0$
+there is no exception. Use \eqref{eq:directtail} outside
+the central range to obtain \eqref{eq:directsum}.
+
+Given the past $\mathcal F$ and the other blocks $X_{\hat i}$,
+the conditional density of the rate $x=r_i$ is proportional to
+$w(x)=x^{m+q-1}e^{-\lambda x}$ on $0<x<B$. Thus the probability
+that the new observation exceeds one is
+\[
+               f(B)=\frac{\int_0^B e^{-x}w(x)\,dx}{\int_0^B w(x)\,dx}.
+\]
+On $\mathcal T$, uniformly for $|B-1|\le\delta$,
+\begin{equation}\label{eq:directinverse}
+       -f'(B)=\frac{w(B)}{\int_0^B w(x)\,dx}
+                              (f(B)-e^{-B})\ge c>0 .
+\end{equation}
+In fact $(\log w)'(x)=(m+q-1)/x-\lambda$ is at least $m/2$
+on $(0,B]$ and at most $2m$ on $[B-2/m,B]$, by $q\delta=o(m)$.
+Hence $\int_0^B w(x)\,dx\le2w(B)/m$ and the interval
+$[B-2/m,B-1/m]$ carries at least a constant fraction of the mass.
+On this interval $e^{-x}-e^{-B}\ge c'/m$, giving
+\eqref{eq:directinverse}.
+
+On $\mathcal T$ take the inverse of $f$ on the central interval
+and extend it to $[0,1]$ by constant endpoint values.
+It is Lipschitz with an absolute constant. Predict $B$ by this
+inverse applied to $\E[f(B)\mid\mathcal F]$ on $\mathcal T$,
+and by one otherwise. On $\mathcal T$ with $B$ outside the central
+interval the squared error is at most $4(B-1)^2$. Comparing
+the mean squared error with that of the conditional expectation
+and using \eqref{eq:directtail} and \eqref{eq:directsum} gives
+\[
+    \E\Var(B\mid\mathcal F)\le C\E\Var(f(B)\mid\mathcal F)
+                                  + C e^{-c m^{1/6}}v .
+\]
+The left side is at least $v/(2+j)$ by \eqref{eq:directretain}
+and the estimate during a batch, since $B$ is a function of $r$.
+Keep just the event that the new observation exceeds one.
+By data processing and the lower bound of twice the squared
+probability difference for binary relative entropy,
+\[
+ I(Z_{\rm new};X_{\hat i}\mid\mathcal F)
+               \ge2\E\Var(f(B)\mid\mathcal F)\ge c v/(2+j),
+\]
+where the exponential error is absorbed since $j<m^{1/4}$.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:direct}]
+Run full batches up to the largest of the required counts,
+discarding only the nonnegative information contributions after
+each block's own count. As $l_i\ge m_i/3$, summing the harmonic
+bound in \eqref{eq:directchain} gives
+\[
+                      D_*\ge c\sum_i m_i\log(m_i)v_i .
+\]
+In \eqref{eq:directcost}, use $\log\E b_i^2\le v_i$ and
+\eqref{eq:directlog}. Increasing the absolute threshold proves
+\eqref{eq:direct}. Equality in the cube bound requires every
+$v_i=0$. Each conditional block law is then a fixed uniform cube
+law, giving independence. The closed support is the product of
+these cubes, hence $P$ is a coordinate box. Conversely such a
+box gives equality.
+\end{proof}
+
+\section{Keeping the width variance on a common set}\label{sec:relative}
+
+We now take all block sizes equal to $m$. Let $\mathbf1=(1,\dots,1)\in\R^k$,
+and write $\mathbf1_E$ for the indicator of an event $E$. We use a different
+normalization, scaling the radii so that their product on $P$
+is maximal at $\mathbf1$. Such a maximizer before scaling is
+positive and unique by strict concavity of the sum of logarithms.
+In particular $[0,1]^k\subseteq P$ and $\sum_j r_j\le k$ on $P$
+by the first variation. Put $\sigma^2=\|\Cov r\|_{\rm op}$ (operator norm) and
+$v=\max_j\Var b_j$.
+
+\begin{lemma}\label{lem:relative}
+For fixed $k$ and every $\epsilon>0$ there is $L=L(k,\epsilon)$
+such that, uniformly in $P$ for all sufficiently large $m$,
+\[
+ \E\left[(b_j-\E b_j)^2\mathbf1_{\{
+          \max_l\max(|r_l-1|,|b_l-1|)>L\sigma\}}\right]\le\epsilon v
+                   \quad(1\le j\le k).
+\]
+\end{lemma}
+\begin{proof}
+We give the argument assuming the elementary bounds
+\begin{equation}\label{eq:relinput}
+ \sigma\ge c_k/m,\qquad |\E r_j-1|\le C_k\sigma
+\end{equation}
+proved below. All constants in this proof may depend on $k$.
+Since $r_j=b_j T_j$ with $T_j$ independent of $b_j$ and
+$\Pr(T_j\le u)=u^m$ for $0\le u\le1$, we have
+$v\le4\sigma^2$ and $|\E b_j-1|\le C\sigma$.
+
+First fix a block and write $B=b_j$, $M=\E b_j$, $v_j=\Var b_j$.
+For large $A$ we claim
+\begin{equation}\label{eq:relone}
+ \E[(B-M)^2\mathbf1_{\{|B-M|>A\sigma\}}]\le C e^{-cA}v_j .
+\end{equation}
+We may assume $v_j>0$. The upper tail follows by integrating
+the log-concave survival bound
+$\Pr(B>M+x\sqrt{v_j})\le C e^{-cx}$ for $x\ge0$, obtained as
+in the preceding section. This bound also gives
+$\E[(B-M)_+^4]\le C v_j^2$.
+
+For the lower tail let $S(x)$ be the survival function of $B$
+under uniform probability on the projection omitting block $j$.
+The radius density $f(x)$ is proportional to $x^{m-1}S(x)$
+and is log-concave. As in the preceding section, the density
+of $B$ under the actual law below its maximum is proportional
+to $x f(x) h(x)$ where $h=-(\log S)'$ is nonnegative and
+nondecreasing. There can be an atom at the maximum only.
+For $x\le M-A\sigma$, $x>0$, put $y=x+A\sigma/2$.
+For sufficiently large $A$,
+\[
+                       f(x)\le C e^{-cA}f(y).
+\]
+Indeed put $\mu=\E r_j$. In $[\mu-2\sigma,\mu+2\sigma]$
+there is a point where $f\ge3/(16\sigma)$ by Chebyshev.
+If the claimed range of $x$ is nonempty, the interval
+$[\mu-10\sigma,\mu-9\sigma]$ lies inside the positive support
+and there is a point in it where $f\le1/(81\sigma)$.
+The secant between the two points bounds the slope of
+$\log f$ below by $c/\sigma$ to their left, which includes
+$[x,y]$ because $|M-\mu|\le C\sigma$.
+As $xh(x)$ is nondecreasing, the same ratio bound holds for
+the density of $B$. Integrate with $(M-x)^2\le4(M-y)^2$
+to prove \eqref{eq:relone}.
+
+Take $A=L/4$ for large $L$. On the event that some $b_l$
+differs from one by more than $L\sigma/2$, the maximum squared
+deviation from the respective means is at most
+$\sum_l(b_l-\E b_l)^2\mathbf1_{\{|b_l-\E b_l|>A\sigma\}}$.
+This costs $Ce^{-cL}v$ by \eqref{eq:relone}. In all other cases
+the bad event in the lemma requires some
+$T_l<1-L\sigma/(2k)$, of probability at most $e^{-cL}$ by
+\eqref{eq:relinput} and $b_l\le k$. For a positive deviation
+of $B$ use Cauchy--Schwarz and the fourth moment above.
+For a negative deviation, condition on all radii except $r_l$.
+If $l=j$ then $B$ is fixed. Otherwise $(M-B)_+^2$ is
+nondecreasing in $r_l$ by downward closure, whereas the event
+of small $T_l$ has a nonincreasing indicator. Their conditional
+covariance is nonpositive and the conditional probability
+is the same as the unconditional one. This costs at most
+$e^{-cL}v_j$ for each $l$. Summing proves the lemma.
+\end{proof}
+
+\section{The two midpoint comparisons for equal blocks}\label{sec:midpoint}
+
+Here $k$ is fixed and $m_1=\cdots=m_k=m$. The compact convex
+down-set (closed under coordinatewise decrease in $\R_+^k$) $P\subset\R_+^k$ has nonempty interior and may depend on $m$.
+Rescale each block separately so that the product of the radii on $P$
+is maximized at $\mathbf1$. The maximizer before rescaling is unique
+by strict concavity of the sum of logarithms on the positive orthant.
+By the first variation and downward closure,
+\[
+        [0,1]^k\subseteq P\subseteq\{r\ge0:\ \textstyle\sum_j r_j\le k\}.
+\]
+Use this normalization for $\Gamma=\Cov r$, where
+$r_j=\|X_j\|_\infty$, and let $I$ denote the identity matrix of the appropriate size (here $k\times k$). Write $K=K(P;m,\ldots,m)$.
+
+\begin{theorem}\label{thm:midpoint}
+Uniformly over $P$, as $m\to\infty$,
+\begin{equation}\label{eq:mpasym}
+ \begin{aligned}
+     A_*(K)&=\log\det(I+m\log m\,\Gamma)+O_k(1),\\
+     B_*(K)&=\log\det(I+m\log m\,\Gamma)+O_k(1).
+ \end{aligned}
+\end{equation}
+There is an $m_0(k)$ such that for $m\ge m_0(k)$ both quantities
+are strictly positive unless $P$ is a coordinate box, in which case
+both vanish.
+\end{theorem}
+
+\begin{corollary}\label{cor:polytope}
+For a fixed polytope $P$ let $D$ be the dimension of
+$P\cap\{\sum_j r_j=k\}$ in the above normalization. Then, as $m\to\infty$,
+\[
+ \begin{aligned}
+  G(K)&=D\log m+O_P(1),\\
+  A_*(K)&=D\log\log m+O_P(1),\qquad
+  B_*(K)=D\log\log m+O_P(1).
+ \end{aligned}
+\]
+In particular $\mathcal D(K)=2D\log\log m+O_P(1)$.
+\end{corollary}
+
+The two-block example of \cite[Section~9]{Goel2026LS} has $D=1$.
+For general $P$ the eigenvalues of $\Gamma$ can occur at several
+scales. We first compare each with $1/(m\log m)$ to obtain
+\eqref{eq:mpasym}. When the determinant stays bounded we need
+an additional estimate, based on the overlap of the midpoint
+laws at different radii. Throughout the proof $c,C$ denote
+positive constants depending at most on $k$, which may change
+from line to line.
+
+\subsection*{Concentration of the radii}
+
+Set
+\[
+     \tau=m^{-1/2},\qquad \alpha=(m\log m)^{-1/2},
+                 \qquad \sigma^2=\|\Gamma\|_{\rm op}.
+\]
+The density of $r$ is proportional to $\prod_j r_j^{m-1}$ on $P$.
+For any unit vector $e$, writing $\sigma_e^2=e^\top\Gamma e$, we have
+\begin{equation}\label{eq:mpradius}
+ \Pr(|e\cdot(r-\mathbf1)|>u\sigma_e)\le C e^{-cu}\quad(u\ge0),
+       \qquad c/m\le\sigma_e\le C\tau .
+\end{equation}
+Also, in an orthonormal eigenbasis, the density of any subset of
+the coordinates is at most $C$ times the product of their reciprocal
+standard deviations.
+
+Here is a justification uniform over $P$. Translate the mode to
+zero and take the closed level body $L$ at $1/\mathrm e$ of the
+maximum density $M$. At gauge $u>1$ relative to $L$ the density is
+at most $Me^{-u}$ by log-concavity, with zero density outside the
+support. Hence $c\le M|L|\le C$. In covariance identity position
+each directional width of $L$ is between positive constants.
+The lower bound follows from the gauge tail and variance one.
+For the upper bound contract $L$ by a factor $1/4$ about each
+extremal point in this direction. Both pieces have probability
+bounded below and are separated by half the width. Thus $L$ is
+in a bounded ball and contains a simplex of volume bounded below,
+by successively taking vertices at a definite distance from the
+affine span of the preceding ones. This bounds $M$ above in these
+coordinates, giving a density envelope $Ce^{-c|x|}$ about the mode.
+Integration gives the tail and projected density estimates.
+In the original coordinates the level body about $\mathbf1$ lies
+within distance $C\tau$ of $\mathbf1$, since on $P$
+\[
+           \sum_j\log r_j\le\sum_j(r_j-1)-c|r-\mathbf1|^2.
+\]
+It contains $[1-c/m,1]^k$ for $c$ small by substitution. The width
+bounds after whitening now give \eqref{eq:mpradius}, which in
+particular implies \eqref{eq:relinput} by integration.
+
+We also use
+\begin{equation}\label{eq:mpwidth}
+ \E\sum_j(1-r_j)=O_k(1/m),\qquad
+                  \Pr(b_j-r_j>u/m)\le C e^{-cu}\quad(u\ge0).
+\end{equation}
+For the first assertion, the mean negative log density relative to
+the peak is bounded by a dimension constant. Indeed the superlevel
+set at depth $u\ge1$ is contained in the dilation $uL$ about the
+mode, so integrate over successive unit depth bands. Now use
+$-\sum_j\log r_j\ge\sum_j(1-r_j)$.
+For the second, $b_j$ is the maximum allowed radius given the other
+blocks and $r_j/b_j$ conditionally has distribution function $z^m$
+on $[0,1]$, with $b_j\le k$.
+
+On events where any radius or width differs from one by a fixed
+positive amount, fixed powers of $|\log r_j|$ and $|\log b_j|$
+have exponentially small integrals in $\sqrt m$. Indeed for
+$r_j<1/(2k^k)$ use $\prod_l r_l\le k^{k-1}r_j$, the normalizing
+integral at least $m^{-k}$ and $b_j\ge r_j$. Elsewhere apply
+\eqref{eq:mpradius} and \eqref{eq:mpwidth}. We also use the
+resulting moment bounds about one of order $O_k(\tau^a)$ for
+any fixed positive integer power $a$ used below.
+
+\subsection*{One block given the others}
+
+Write $r',b'$ for the copies from $Y$, and put
+\[
+        R_j=(b_j+b'_j)/2,\qquad H_j=(b_j-b'_j)/2.
+\]
+Given the other original blocks of both points, the coordinates
+of midpoint block $s_j$ are independent with density
+\[
+  f_j(u)=\ell_j(u)/(b_jb'_j),\qquad
+  \ell_j(u)=(R_j-\max(|u|,|H_j|))_+ .
+\]
+Given also $s_j$, the difference coordinates $t_{ji}$ within this
+block are independent uniforms with half-lengths $\ell_j(s_{ji})$
+and centers $\operatorname{sign}(H_j s_{ji})\min(|H_j|,|s_{ji}|)$,
+by intersecting intervals. These conditional statements hold
+also given just $b_j,b'_j$ in place of the other original blocks.
+We use independence only within the indicated block.
+
+For $l=\min(b_j,b'_j)$, $h_0=\max(b_j,b'_j)$, integration on
+the plateau and two ramps gives
+\[
+  2h(f_j)=2\log h_0+l/h_0,\qquad
+  \int f_j\log\ell_j^2=2\log l-l/h_0 .
+\]
+These expressions differ from $1+\log b_j+\log b'_j$ and
+$-1+\log b_j+\log b'_j$, respectively, by
+$O((b_j-b'_j)^2)$ for widths within $1/8$ of one. By
+\eqref{eq:mpwidth}, $\sum_j\E(b_j-1)=O_k(1/m)$. Taylor expansion
+and the tail bounds therefore give
+\begin{equation}\label{eq:mptrap}
+ 2m\sum_j\E h(f_j)=km+O_k(1),\quad
+ m\sum_j\E\int f_j\log\ell_j^2=-km+O_k(1).
+\end{equation}
+Likewise $\sum_j\log\E b_j^2=O_k(1/m)$. The covariance of $X$
+is diagonal with entries $\E b_j^2/3$ repeated $m$ times. Thus
+with $P_s=3\Cov(t\mid s)$ we have
+\begin{equation}\label{eq:mpnorm}
+  A_*=2h(s)-km+O_k(1),\qquad B_*=km+\E\log\det P_s+O_k(1).
+\end{equation}
+
+\subsection*{Estimating two combinations of the radii}
+
+We give details of the scalar estimates used below, following
+\cite[Section~9]{Goel2026LS}. Set $L_0=\log(m^{1/4}/2)$ and use the
+function $\psi(x)=1/(1-|x|)$ for $1/2\le |x|\le1-m^{-1/4}$,
+zero elsewhere. In each block, using any $m-1$ midpoint
+coordinates, let $\bar\psi$ be their sample mean of $\psi$.
+Project
+\[
+              1+\frac{\bar\psi-2(1/2-m^{-1/4})}{2L_0}
+\]
+onto $[7/8,9/8]$ to form $\widehat R_j$. Then
+\begin{equation}\label{eq:mpscore}
+        \E|\widehat R_j-R_j|^2\le C\alpha^2,\qquad
+        \E|\widehat R_j-R_j|^4\le C\tau^4.
+\end{equation}
+Indeed consider $|b_j-1|,|b'_j-1|\le m^{-1/4}/2$, an event
+with complementary probability $O_k(e^{-c m^{1/4}})$.
+The conditional mean of $\bar\psi$ given the two widths is
+\[
+       \frac{2}{b_j b'_j}
+                   \big(1/2-m^{-1/4}+(R_j-1)L_0\big).
+\]
+The conditional bias before projection is therefore bounded by
+$C(|b_j-1|+|b'_j-1|)(L_0^{-1}+|R_j-1|)$ in magnitude.
+The second and fourth moments of one $\psi$ are at most
+$CL_0$ and $C\sqrt m$ by integrating against $f_j$.
+By independence the centered sample mean has conditional variance
+at most $CL_0/m$ and fourth moment at most
+$C(L_0^2/m^2+\sqrt m/m^3)$. The moment bounds for the radii
+and boundedness after projection prove \eqref{eq:mpscore}.
+
+Write $\ell_{ji}=\ell_j(s_{ji})$. Define the $k$ by $km$ matrix
+$C_s$ supported in the respective blocks of its rows, with
+\[
+ (C_s)_{j,ji}=\frac{\operatorname{sign}(s_{ji})\psi(s_{ji})^2}{2mL_0},
+       \qquad D_s=\operatorname{diag}\big(\E[\ell_{ji}^2\mid s]\big).
+\]
+This matrix gives the following estimate for $H$ from $t$.
+\begin{equation}\label{eq:mpshift}
+      \E\big[|C_s t-H|^2+\tr(C_s D_s C_s^\top)\big]\le C\alpha^2.
+\end{equation}
+To see this, condition on $b_j,b'_j,s_j$ in block $j$.
+On the same event for the two widths as above, the conditional
+mean of $(C_s t)_j$ is $H_j$ times the sum of the absolute
+coefficients in that row. Given just $b_j,b'_j$ this sum has mean
+\[
+           \frac1{b_j b'_j}\left(1+
+                      \frac{(R_j-1)(m^{1/4}-2)}{L_0}\right)
+\]
+and variance $O_k(\sqrt m/(mL_0^2))$ by integration on the ramps.
+Thus the squared error from this mean term integrates to
+$O_k(\alpha^2)$ by the fourth moment bounds on $H_j,b_j-1,b'_j-1$.
+The variance given $b_j,b'_j,s_j$ is
+$\sum_i(C_s)_{j,ji}^2\ell_{ji}^2/3$ by conditional independence.
+Its integral is $O_k(\alpha^2)$ since on the indicated event
+$\psi(x)^4\ell_j(x)^2\le C\psi(x)^2$ and $\int f_j\psi^2\le CL_0$.
+The omitted event costs exponentially little even with polynomial
+factors. Averaging the same sum by conditioning on $s$ gives the
+trace estimate in \eqref{eq:mpshift}.
+
+\subsection*{The entropy of the midpoint}
+
+Take an orthonormal eigenbasis of $\Gamma$ ordered by decreasing
+standard deviations $\sigma_1,\ldots,\sigma_k$. Let $U$ be the
+matrix of columns with $\sigma_j\ge\alpha$, $d$ their number,
+and $V$ the remaining columns. Put
+\[
+             J_m=2\sum_{j=1}^d\log(\sigma_j/\alpha).
+\]
+This differs from $\log\det(I+m\log m\,\Gamma)$ by at most
+$k\log2$. We use $H_{\rm disc}$ for discrete entropy and $I$
+for mutual information.
+
+Round each $R_j$ upwards on a grid of mesh $\alpha$ and call
+the resulting integer indices $N_j$, with vector $N$.
+We claim
+\[
+               h(s)\le H_{\rm disc}(N)+km/2+C\le J_m/2+km/2+C.
+\]
+For the first inequality, given both widths within $1/8$ of one,
+compare $f_j$ to the triangle $g(x)=(R'-|x|)_+/(R')^2$ at the
+rounded radius $R'$ for that block. We have
+\[
+      D_{\rm KL}(f_j\Vert g)\le\int_{\{g>0\}}(f_j-g)^2/g
+                 \le C\big(\alpha^2\log(\mathrm e/\alpha)+H_j^2\big).
+\]
+Indeed replacing $1/(b_jb'_j)$ in $f_j$ by $1/(R')^2$ costs
+$O_k((\alpha+H_j^2)^2)$ in squared norm. Replacing the plateau
+by a ramp costs $O_k(|H_j|^3)$, and the two triangular numerators
+differ by at most $\min(\alpha,R'-|x|)$ on the reference interval.
+This gives the logarithm by integration. The expected divergence
+for the product of $m$ such coordinates on this event is bounded.
+By the relative entropy chain rule, it bounds the corresponding
+conditional mutual information after rounding. Including the
+indicator of the event costs at most $\log 2$. Its complement
+costs $o(1)$ by bounded support for the entropy upper bound and
+the logarithm estimates for the conditional entropy. Hence
+\[
+   h(s_j\mid N_j)=m\E h(f_j)+I(s_j;(b_j,b'_j)\mid N_j)
+                    \le m\E h(f_j)+C .
+\]
+Sum and use $h(s)\le H_{\rm disc}(N)+\sum_j h(s_j\mid N_j)$.
+
+To bound $H_{\rm disc}(N)$ round $U^\top(R-\mathbf1)$ on the
+same mesh. Its discrete entropy is at most $J_m/2+C$.
+Indeed the variance in mesh units is at most $C\sigma_j^2/\alpha^2$
+in direction $j$ by \eqref{eq:mpwidth}. Add independent uniform
+noise on $[0,1]$ to each rounded index and use the Gaussian
+entropy bound. Since $\E|V^\top(R-\mathbf1)|^2\le C\alpha^2$
+by \eqref{eq:mpradius} and \eqref{eq:mpwidth}, reconstructing $N$
+from the rounded vector by applying $U$, adding $\mathbf1$ and
+rounding again has bounded mean squared index error. The same
+noise argument bounds the remaining entropy by a constant.
+
+For a matching lower bound let $E$ be the event that in every
+block the two indices attaining the maxima of absolute coordinates
+for $X,Y$ are distinct. It is independent of $r,r'$ and has
+probability $(1-1/m)^k$. Conditional on $r,r'$ and these distinct
+indices and their signs, in each block all but two midpoint
+coordinates have trapezoid densities with radii $r_j,r'_j$.
+The other two are shifted uniforms of lengths $r_j,r'_j$.
+All these coordinates are conditionally independent, by integration
+on the faces of the respective cubes. Thus
+$h(s\mid r,r',E)\ge km/2-C$ by the proof of \eqref{eq:mptrap}
+with actual radii. Also $h(s\mid E^c)\ge-Cm$ since
+$\Pr(E^c)\asymp_k1/m$ and the midpoint density before conditioning
+is bounded by $2^{km}/|K|\le1$. With $J=I(s;(r,r')\mid E)$ we get
+\begin{equation}\label{eq:mpinfo}
+                 h(s)\ge km/2-C+\Pr(E)J.
+\end{equation}
+
+For $d>0$ put
+\[
+       A=U^\top((r+r')/2-\mathbf1),\qquad B=U^\top(r-r')/2 .
+\]
+The density of $A$ is bounded by $C\prod_{j\le d}\sigma_j^{-1}$
+by projection and convolution. The estimate $U^\top(\widehat R-\mathbf1)$
+has squared error $O_k(\alpha^2)$ in expectation by
+\eqref{eq:mpscore} and \eqref{eq:mpwidth}, also conditional on $E$.
+Hence $h(A\mid s,E)\le d\log\alpha+C$ and
+\[
+       J\ge I(s;A\mid E)\ge
+         \sum_{j\le d}\log\sigma_j-d\log\alpha-C=J_m/2-C .
+\]
+This last bound also holds at $d=0$. The entropy upper bound and
+\eqref{eq:mpinfo} yield $A_*=J_m+O_k(1)$ by \eqref{eq:mpnorm},
+and $J\le J_m/2+C$, since $J_m=O_k(\log\log m)$.
+For $d>0$ the joint density of $A,B$ under $E$ is bounded by
+$C\prod_{j\le d}\sigma_j^{-2}$ by independence of the radii.
+It follows that
+\begin{equation}\label{eq:mpunseen}
+ h(B\mid s,E)\ge h(A,B\mid E)-J-h(A\mid s,E)
+                              \ge\sum_{j\le d}\log\sigma_j-C.
+\end{equation}
+
+\subsection*{Upper bound for the conditional covariance}
+
+In each block let $\widehat R_{ji}$ be the estimator using the
+other midpoint coordinates of the block, and put
+\[
+     w_{ji}=\max(\tau,\widehat R_{ji}-|s_{ji}|),\qquad
+                  \phi(x)=x-1-\log x .
+\]
+We need
+\begin{equation}\label{eq:mpweight}
+       \E w_{ji}^{-2}\le C\log m,\qquad
+       \E\phi(\ell_{ji}^2/w_{ji}^2)\le C/m .
+\end{equation}
+Condition on $b_j,b'_j$ and the other observations in block $j$.
+First take both widths within $1/8$ of one. Write
+$e=|\widehat R_{ji}-R_j|$, $a=\tau+e$ and $v=R_j-|s_{ji}|$.
+On the plateau $\ell_{ji},w_{ji}$ are bounded above and away
+from zero with difference at most $e+|H_j|$. Hence the second
+conditional integral there costs $O_k(e^2+H_j^2)$.
+On the ramps $\ell_{ji}=v$ and the density is at most $Cv$.
+For $v>2a$ the two lengths are comparable with difference at
+most $e$, giving costs at most $C\log m$ and $Ce^2\log m$
+by integration and Taylor's inequality. For $v\le2a$ we have
+$\tau\le w_{ji}\le 3a$. The costs are at most $Ca^2/\tau^2$ and
+\[
+      C\int_0^{2a} v\big(1+a^2/\tau^2+\log(3a/v)\big)\,dv
+                                  \le C a^4/\tau^2 .
+\]
+Now use \eqref{eq:mpscore}. For the omitted widths the reciprocal
+square and the ratio in $\phi$ are $O_k(m)$, and the absolute
+logarithm costs at most $C(1+\log m+|\log b_j|+|\log b'_j|)$
+in conditional mean by integrating the plateau and ramps.
+The logarithm estimates above prove \eqref{eq:mpweight}.
+
+Let $Z$ be the $km$ by $k$ matrix whose $j$-th column is supported
+on block $j$ with entries $\operatorname{sign}(s_{ji})$. Put
+\[
+        \Omega=\Gamma+\alpha^2 I,\qquad
+        M=\operatorname{diag}(w_{ji}^2)+Z\Omega Z^\top .
+\]
+The determinant lemma and Jensen's inequality give
+\begin{align*}
+    \E\log\det M
+       &\le\sum_{ji}\E\log w_{ji}^2+\log\det(I+C\Omega/\alpha^2)\\
+       &\le\sum_{ji}\E\log w_{ji}^2+J_m+C ,
+\end{align*}
+since $\E[Z^\top\operatorname{diag}(w_{ji}^{-2})Z]
+\preceq C m\log m\,I$ by \eqref{eq:mpweight}.
+The conditional mean of $t$ is zero given $s$, so the tangent
+bound on log determinant gives
+\[
+          \E\log\det P_s
+               \le \E\log\det M+3\E[t^\top M^{-1}t]-km .
+\]
+By completing the square,
+\[
+     t^\top M^{-1}t
+       =\min_h\left(h^\top\Omega^{-1}h+
+                    \sum_{ji}(t_{ji}-(Zh)_{ji})^2/w_{ji}^2\right).
+\]
+Test $h=H$ pointwise. The first term has bounded expectation
+since $\E|b-r|^2=O_k(m^{-2})$ and $(r-r')/2$ has covariance
+$\Gamma/2$. For the sum, condition within each block on its two
+widths and its midpoint. The residuals have variance
+$\ell_{ji}^2/3$ and means bounded in magnitude by
+$|H_j|\mathbf1_{\{|s_{ji}|<|H_j|\}}$. Where the latter is nonzero
+and the widths are within $1/8$ of one, $w_{ji}$ is bounded below.
+Hence the means cost $O_k(1)$ in total by $\E H_j^2\le C/m$ and
+the tail estimates. Consequently
+\[
+ \E\log\det P_s
+  \le \sum_{ji}\E\big[\log\ell_{ji}^2+\phi(\ell_{ji}^2/w_{ji}^2)\big]
+                                  +J_m+C\le -km+J_m+C
+\]
+by \eqref{eq:mpweight} and \eqref{eq:mptrap}.
+
+\subsection*{Lower bound for the conditional covariance}
+
+Recall $D_s$ from \eqref{eq:mpshift}. Let
+$\lambda_1\ge\cdots\ge\lambda_{km}$ be the eigenvalues of
+$P_0=D_s^{-1/2}P_sD_s^{-1/2}$. These matrices are positive
+definite almost surely. Each diagonal entry of $P_0^{-1}$ is
+at most one. Indeed put the corresponding coordinate last in a
+Schur complement calculation. Its residual variance in $t$ after
+linear prediction from all others, multiplied by three, is at
+least $\E[\ell_{ji}^2\mid s]$ by conditioning on all those other
+differences. They and $s$ fix the opposite blocks of $X,Y$.
+Therefore $\tr P_0^{-1}\le km$ and
+\[
+          \log\det P_s\ge
+             \log\det D_s+\sum_{j=1}^d\log_+\lambda_j-d ,
+\]
+where $\log_+x=\max(0,\log x)$. Use $\log x\ge1-1/x$ after
+setting aside the leading at most $d$ eigenvalues above one.
+Jensen and \eqref{eq:mptrap} give $\E\log\det D_s\ge-km-C$.
+This suffices if $d=0$.
+
+For $d>0$ put $J_0=U^\top C_s$ and
+\[
+   Q_s=\E[BB^\top\mid s],\qquad
+   e_s=\E[|J_0t-B|^2\mid s],\qquad
+   a_s=\tr(J_0 D_s J_0^\top).
+\]
+By \eqref{eq:mpwidth} and \eqref{eq:mpshift},
+$\E(e_s+a_s)\le C\alpha^2$. Since
+$Q_s\preceq 2e_s I+(2/3)J_0P_sJ_0^\top$, and the $j$-th largest
+eigenvalue of $J_0P_sJ_0^\top$ is at most $a_s\lambda_j$ by the
+singular value bound for $J_0D_s^{1/2}P_0^{1/2}$, we get
+\begin{align*}
+ \E\log\det(I+Q_s/\alpha^2)
+    &\le\E\sum_{j=1}^d\log_+\lambda_j
+                      +d\E\log(1+2(e_s+a_s)/\alpha^2)\\
+    &\le\E\sum_{j=1}^d\log_+\lambda_j+C .
+\end{align*}
+By concavity of log determinant we can bound the left side below
+by conditioning further on $E$ or its complement, weighted by the
+posterior probabilities $\Pr(E\mid s)$ and $\Pr(E^c\mid s)$. On $E$ use
+the Gaussian entropy bound with the conditional second moment.
+The regularized logarithm is nonnegative on $E^c$, and integrating
+the posterior weight $\Pr(E\mid s)$ over $s$ recovers the
+unconditional probability $\Pr(E)$.
+Thus by \eqref{eq:mpunseen} the left side is at least
+\[
+      \Pr(E)\big(2h(B\mid s,E)-d\log(2\pi\mathrm e\alpha^2)\big)
+                           \ge J_m-C .
+\]
+Together with \eqref{eq:mpnorm} this completes \eqref{eq:mpasym}.
+
+\subsection*{Overlap at bounded signal}
+
+By \eqref{eq:mpasym} the strict signs hold if $\sigma>K_0\alpha$
+for some sufficiently large $K_0$ depending only on $k$. Suppose
+$\sigma\le K_0\alpha$. Put $v=\max_j\Var b_j$. If $v=0$, each
+conditional block law given the others is a fixed cube law and
+the joint law is a product. By equality of closed supports $P$
+is then a box. Conversely for boxes both comparisons are equalities.
+
+Take $v>0$ and fix $j$ attaining this maximum. For a single coordinate
+$i$ in this block write $w=s_{\widehat{ji}}$ for all the other
+midpoint coordinates. Put $\theta=(r_{\hat j},r'_{\hat j})$ and
+$Z_0=b_j+b'_j$, a function of $\theta$. Define
+$N_0=\{|b_j-1|,|b'_j-1|\le\tau/4\}$. We claim
+\begin{equation}\label{eq:mpoverlap}
+          \E[\Pr(N_0\mid w)\Var(Z_0\mid w,N_0)]\ge c v .
+\end{equation}
+
+For fixed large $M_0$ let $\Theta$ be the event that $b_j,b'_j$
+and the radii in $\theta$ are all within $M_0\sigma$ of one.
+For an independent copy of the entire experiment denoted by a tilde,
+\begin{equation}\label{eq:mpretain}
+      \E[(Z_0-\widetilde Z_0)^2
+             \mathbf1_{\Theta\cap\widetilde\Theta}]\ge 2v
+\end{equation}
+if $M_0$ is sufficiently large. Indeed the full expectation
+is $4v$. By Lemma~\ref{lem:relative} the squared deviation of
+each of the four widths from its mean on its own exceptional
+event costs at most $\epsilon v$ for any prescribed small $\epsilon$.
+On the exceptional events of the other independent samples it
+costs at most $v$ times their probability, which is small by
+\eqref{eq:mpradius} and \eqref{eq:mpwidth}. Apply Cauchy--Schwarz
+to the four centered terms. Also $\Theta\subseteq N_0$ for large $m$.
+
+For almost every pair of parameters in this range the two
+conditional laws of $w$ have common mass at least $c>0$,
+where common mass means one minus total variation distance.
+To verify this, in each of the $k-1$ blocks other than $j$ (only) restrict to distinct
+maximizing indices for the two points. Condition on the same
+choices of indices and signs for the two parameters. The mixing
+weights are identical and sum to $(1-1/m)^{k-1}$.
+We have the following independent observations given these choices
+and the parameter.
+\begin{itemize}
+\item The $m-1$ observations in block $j$ have density $f_j$
+since its allowed widths are determined by $\theta$. Ordinary
+coordinates in the other blocks also have trapezoid densities,
+using the actual radii in $\theta$.
+\item In each other block two special coordinates are shifted
+uniforms of lengths equal to one or the other actual radius.
+With the same signs and indices their overlaps tend to one.
+\end{itemize}
+All the radii involved lie within $\epsilon_m=M_0K_0\alpha$ of one.
+The affinity $\int\sqrt{fg}$ between any two of the corresponding
+ordinary densities is at least $1-C/m$. Indeed compare each with
+the triangle of radius $1+\epsilon_m$ by the ramp estimate above.
+The squared $L^2$ distance of the square roots is bounded by the
+chi-square divergence, here at most
+$C\epsilon_m^2\log(\mathrm e/\epsilon_m)\le C'/m$.
+Use the triangle inequality on square roots. Multiplication of
+affinities gives a positive lower bound for the product. The total
+variation distance is at most the square root of one minus the
+squared affinity by Cauchy--Schwarz. This proves the common mass
+bound after averaging over the choices.
+
+For any predictor $g(w)$ integrate the two squared prediction
+errors over the common part, obtaining a lower bound
+$c(Z_0-\widetilde Z_0)^2/2$ for their sum.
+Average over both parameters restricted as in \eqref{eq:mpretain}
+and take $g$ to be the conditional mean on $N_0$.
+This proves \eqref{eq:mpoverlap}.
+
+\subsection*{Recovering a strict gain}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:midpoint}]
+Use the two scalar gains from \cite[Section~7]{Goel2026LS}.
+For clarity we recall the reduction with the unscaled widths.
+For coordinate $i$ of any block $j$ put $f=f_j(u)$,
+$\ell=\ell_j(u)$, $F=\E[f\mid w]$ and $Q_0=\E[f\ell^2\mid w]/F$.
+The nonnegative integrands are
+\[
+      I_{ji}(u)=2\E[f\log(f/F)-f+F],\qquad
+      J_{ji}(u)=\E[f\phi(\ell^2/Q_0)] .
+\]
+Terms multiplied by $f=0$ are zero. Where $F=0$ set both
+integrands' conditional contributions to zero.
+We have
+\begin{align*}
+ A_*&\ge\sum_{ji}\int I_{ji}(u)\,du-Cmv,\\
+ B_*&\ge\sum_{ji}\int J_{ji}(u)\,du-Cmv .
+\end{align*}
+Indeed $h(s)\ge\sum_{ji}h(s_{ji}\mid w)$, with each conditional
+entropy equal to $\E h(f_j)+\tfrac12\int I_{ji}$.
+For the covariance use the diagonal pivot bounds above, since
+$Q_0$ at the sampled coordinate is $\E[\ell_{ji}^2\mid s]$
+by conditional reweighting. Its expected logarithm is
+$\E\int f_j\log\ell_j^2+\int J_{ji}$. The quantities are finite
+by the bounded densities of midpoint marginals, the trapezoid
+formulas and integrability of the logarithms of the widths.
+
+To bound the costs uniformly even for tiny $v$, put $x=b_j/\E b_j$.
+By \eqref{eq:directlog}, $\E\phi(x)=-\E\log x\le C v$
+since $\E b_j$ is bounded below. Also $\log\E x^2\le C v$.
+For the independent copy $x'$,
+\[
+        \phi\big(\min(x,x')/\max(x,x')\big)
+                        \le C\big(\phi(x)+\phi(x')\big)
+\]
+by Taylor on $[1/2,2]^2$ and the logarithmic bound off this square.
+Indeed the left side is at most $|\log x|+|\log x'|$ and a
+variable outside $[1/2,2]$ contributes at least a positive constant
+to the right side. These estimates applied to the two exact
+trapezoid formulas after subtracting $\log\E b_j^2$ and their
+respective constants give the stated costs.
+
+Return to the block $j$ attaining $v$. Take $u=1-a$ for
+$\tau\le a\le1/4$ and restrict both nonnegative integrands to
+$N_0$. There $\ell=Z_0/2-u$ and both $f,\ell$ are comparable
+to $a$. Given $w$, minimizing the second conditional mean over
+positive $Q_0$ sets it equal to the $f$-weighted mean of
+$\ell^2$ on $N_0$, if this event has positive conditional
+probability. Since $\phi$ has a quadratic lower bound about one
+on the resulting compact positive range,
+\[
+   J_{ji}(u)\ge \frac{c}{a^3}
+       \E[\Pr(N_0\mid w)\Var(\ell^2\mid w,N_0)]\ge c'v/a
+\]
+by \eqref{eq:mpoverlap} and the lower derivative bound for
+$\ell^2$ in $Z_0$. For the first conditional mean minimize over
+positive $F$ to get the conditional mean of $f$ on $N_0$.
+The second derivative of $f\log f$ then gives
+\[
+    I_{ji}(u)\ge \frac{c}{a}
+         \E[\Pr(N_0\mid w)\Var(f\mid w,N_0)]\ge c'v/a-Cav.
+\]
+For the last step use
+\[
+  |f-\ell/(\E b_j)^2|\le
+                 Ca\big(|b_j-\E b_j|+|b'_j-\E b_j|\big)
+\]
+on $N_0$ and $\Var(U+V)\ge\Var(U)/2-\Var(V)$ for scalar variables.
+Integrating and summing over the $m$ coordinates of this block
+gives a lower bound $c m v\log m-Cmv$ for each comparison.
+This proves the strict signs for sufficiently large $m$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:polytope}]
+Let $L$ be the span of the exposed face translated by $-\mathbf1$,
+and use matrices $U,V$ with orthonormal columns spanning $L,L^\perp$,
+respectively. For $r\in P$,
+\[
+             |V^\top(r-\mathbf1)|\le C_P\sum_j(1-r_j)
+\]
+by checking the finitely many vertices and taking convex combinations.
+In the variables $r=\mathbf1+\tau Uu+\tau^2 Vv$ the unnormalized
+density $\prod_j r_j^{m-1}\mathbf1_P(r)$ is therefore bounded by
+$C_P\exp(-c_P|u|^2-c_P|v|)$ by the log product bound above.
+It is bounded below on a fixed open ball for large $m$. Indeed
+take $Uu$ in a small relatively open ball in the relative interior
+of the translated face. Every facet constraint active at $\mathbf1$
+either has strict slack in this direction or annihilates $L$.
+For the latter constraints take $Vv$ in a small ball about the
+projection onto $L^\perp$ of an inward direction. The two scales
+ensure feasibility for large $m$, and Taylor gives the lower bound
+since $\sum_j(Uu)_j=0$. This includes $D=0$ by omitting $u$.
+
+Thus in these variables the covariance has eigenvalues bounded
+above and away from zero. By comparison of quadratic forms,
+$\Gamma$ has $D$ eigenvalues of order $\tau^2$ and the remaining
+ones of order $\tau^4$. This proves the two midpoint assertions
+by \eqref{eq:mpasym}. Finally radial integration has factor
+$2^{km}m^k$ and the change of variables has Jacobian
+$\tau^{2k-D}$, giving $|K|\asymp_P 2^{km}m^{D/2}$.
+Since $\sum_j m\log\E b_j^2=O_k(1)$, the formula for $G$ follows.
+\end{proof}
+
+\section{The midpoint entropy for any number of blocks}\label{sec:extra}
+
+Return to the normalization $\E b_i=1$, $v_i=\Var b_i$ of
+Section~\ref{sec:direct}. We now allow arbitrary $k$ and unequal
+block sizes in the random intersection comparison.
+
+\begin{theorem}\label{thm:extra}
+There are absolute constants $c>0$ and $m_0\ge3$ such that
+\begin{equation}\label{eq:extra}
+ \min_i m_i\ge m_0\quad\Longrightarrow\quad
+    \min\{A_*(K),\mathcal D(K)\}\ge
+                     c\sum_{i=1}^k m_i\log\log(m_i)\,v_i .
+\end{equation}
+In this range, both $A_*$ and $\mathcal D$ are strictly positive unless $P$
+is a coordinate box, in which case both vanish.
+\end{theorem}
+
+The order of the logarithmic factor is sharp even for two equal
+blocks. In the example of \cite[Section~9]{Goel2026LS} with fixed
+$0<\delta<1/8$, the radius constraints are $r_1,r_2\le1+\delta$
+and $r_1+r_2\le2$. The permitted radii have variance of order $1/m$
+and means tending to one in the original normalization. There
+$A_*=\log\log m+O(1)$ and $\mathcal D=2\log\log m+O(1)$.
+Here we need only a lower bound on $B_*$ of order
+$-\sum_i m_i v_i$. All constants in this section are absolute.
+
+\subsection*{Observing a midpoint coordinate}
+
+Write $W_i=(X_{\hat i},Y_{\hat i})$ for all original blocks
+apart from block $i$ in each sample. Given $W_i$, the midpoint
+coordinates in block $i$ are independent with common trapezoid
+density $f_i$ of radii $b_i,b'_i$ from Section~\ref{sec:midpoint}.
+Put
+\[
+           J=h(s)-\sum_i m_i\E h(f_i),\qquad V_0=\sum_i m_i v_i .
+\]
+Then $A_*\ge 2J-CV_0$ and $B_*\ge-CV_0$. Indeed for
+$q_i=\min(b_i,b'_i)/\max(b_i,b'_i)$ and $\phi(x)=x-1-\log x$,
+the trapezoid formulas give
+\[
+  2h(f_i)=1+\log b_i+\log b'_i+\phi(q_i),\qquad
+  \int f_i\log\ell_i^2=-1+\log b_i+\log b'_i-\phi(q_i),
+\]
+where $\ell_i$ is the conditional half-length of the difference
+coordinate. The conditional variance pivot bound and Jensen as
+in Section~\ref{sec:midpoint} give
+$\E\log\det(3\Cov(t\mid s))\ge\sum_i m_i\E\int f_i\log\ell_i^2$.
+Use \eqref{eq:directlog}, $\log\E b_i^2\le v_i$ and
+$\phi(q_i)\le C(\phi(b_i)+\phi(b'_i))$ as there. These estimates
+give absolute constants by summing with the individual weights
+$m_i$.
+
+From each scalar midpoint $s_{ia}$ independently generate a discrete
+observation $Z_{ia}$ by a channel depending only on that scalar
+and $m_i$. For any deterministic order, writing $\mathcal F$ for
+all preceding observations and $H$ for discrete entropy, we have
+\begin{equation}\label{eq:extrachain}
+ J\ge H(Z)-\sum_{ia}H(Z_{ia}\mid W_i)
+                      =\sum_{ia} I(Z_{ia};W_i\mid\mathcal F).
+\end{equation}
+In fact, the difference in the inequality is
+$h(s\mid Z)-\sum_{ia}h(s_{ia}\mid Z_{ia},W_i)\ge0$.
+Expand by the chain rule and condition further on $W_i$ in each
+term. Given $W_i$ the scalar and its own observation are jointly
+independent of all other midpoints and observations. This also
+proves the equality. Finiteness follows from the finite alphabets,
+bounded compactly supported midpoint densities and the integrable
+logarithms of the widths.
+
+Fix a smooth function $\chi$, supported in $(1,2)$, with
+$0\le\chi\le1$ and positive integral. Put
+$L_i=\lfloor(\log_2 m_i)/8\rfloor$. At scalar input $x$, for
+$1\le j\le L_i$, give symbol $j$ probability
+\[
+         p_j(x)=\tfrac14\big(h_j^2+\chi((1-x)/h_j)\big),
+                          \qquad h_j=2^{-j-3}.
+\]
+Assign the remaining probability to symbol zero. It is at least
+$1/2$ by disjointness of the supports.
+
+\subsection*{Information in the preceding observations}
+
+Consider a prefix of the order with $n_i$ observations in block
+$i$. For any real test $T$ of these observations let
+$g(r)=\E[T\mid r]$. We claim
+\begin{equation}\label{eq:extratest}
+ \Var g(r)\le C\left(\max_i
+       \frac{L_i n_i+2^{4L_i}}{m_i-1}\right)
+                                    \E\Var(T\mid r,r').
+\end{equation}
+
+Given $r,r'$ expose also the maximizing indices and their signs
+in every block of each sample. These labels, denoted collectively
+by $D$, are independent of the radii. Given $r,r',D$ all scalar
+observations are independent by integration on the cube faces.
+In an ordinary position the input to the channel is the mean
+of independent uniforms of radii $r_i,r'_i$. In at most two
+positions per block one or both uniforms are replaced by specified
+signed endpoints.
+
+Consider the derivative in $\log r_i$ of a scalar log probability
+given $r,r',D$, evaluated at the sampled symbol. Its conditional
+mean is zero, and its second moment is the sum over the symbols
+of the squared probability derivative divided by the probability.
+In an ordinary position the derivative of each averaged probability
+equals its average with the first uniform replaced by equiprobable
+endpoints minus its original average. Both midpoint laws have
+density at most $1/r'_i$. Thus for symbol $j>0$ the derivative
+has magnitude at most $C h_j/r'_i$, and the probability is at
+least $h_j^2/4$. For symbol zero the derivative is at most
+$C/r'_i$ in magnitude by summation. The second moment of the
+logarithmic derivative is therefore at most $C L_i/(r'_i)^2$.
+
+We have $\E(r'_i)^{-2}\le C$ uniformly. Indeed, apply
+\eqref{eq:directBL} before any observations to $1/r_i$, first
+restricting the domain as in its proof. The inverse square is
+integrable by the radius density when $m_i>2$, and
+$\Var(1/r_i)\le\E r_i^{-2}/(m_i-1)$. Thus
+\[
+  |(\E r_i)(\E r_i^{-1})-1|
+       \le\sqrt{\Var r_i\Var(r_i^{-1})}
+       \le (C/m_i)\E r_i^{-1},
+\]
+using $\Var r_i\le C/m_i$ and absorbing the variance term in
+the inverse second moment. Now $\E r_i=m_i/(m_i+1)$ gives
+the bound for large sizes.
+
+In an exceptional position with the first input still uniform,
+each probability derivative is at most one in magnitude by
+endpoint differentiation. If the first input is a signed endpoint,
+the derivative for symbol $j>0$ is bounded by
+$C r_i/h_j$ and vanishes when $r_i>2+r'_i$, since the channel
+is constant outside $[-1,1]$. Averaging its square over $r'$
+therefore costs at most $C/h_j^2$ since $\E(r'_i)^2\le C$.
+Dividing by the probability floor and summing the geometric
+series costs at most $C2^{4L_i}$. This covers symbol zero as
+well by the sum of the derivative bounds.
+
+Let $S_i$ be the sum of these log probability derivatives in
+block $i$. They are centered and mutually orthogonal across
+blocks given $r,r',D$, hence also given $r$ after averaging over
+the second sample $r'$ and the labels $D$. Averaging over
+the independent second sample as above gives
+$\E[S_i^2\mid r]\le C(L_i n_i+2^{4L_i})$. We have
+\[
+       r_i\partial_i g=\E[(T-\E[T\mid r,r',D])S_i\mid r].
+\]
+Differentiation is justified locally on positive radii by scaling
+fixed uniforms and using the smooth finite channel. Applying
+Bessel's inequality conditionally given $r$ (with the test centered
+given $r,r',D$), followed by \eqref{eq:directBL}
+in the original radius law, proves \eqref{eq:extratest}.
+
+Order observations by increasing $u=L_i a/m_i$,
+$1\le a\le m_i$, resolving ties arbitrarily. For the past before
+each step, $n_l L_l\le u m_l$ for every block $l$, and
+$2^{4L_l}\le\sqrt{m_l}$. Put $F_i=b_i+b'_i-2$. For any predictor
+$T$ from the past, since $\E F_i=0$, subtracting $\E T$ from $T$
+only decreases $\|F_i-T\|_2$, so we may assume $\E T=0$ and hence
+$\E g(r)=0$. As $\E[F_i\mid r]=b_i-1$ and $F_i$ is determined
+by $r,r'$, contracting the error by conditional expectation gives
+\[
+ \sqrt{v_i}\le\|F_i-T\|_2+\sqrt{\Var g(r)}
+                      \le (1+C\sqrt{1+u})\|F_i-T\|_2 .
+\]
+Taking the best predictor gives
+\begin{equation}\label{eq:extrares}
+              \E\Var(F_i\mid\mathcal F)\ge c v_i/(1+u).
+\end{equation}
+
+\subsection*{The gain in the next observation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:extra}]
+Put $\delta=m_i^{-1/3}$ and let $N$ be the event that $b_i,b'_i$
+are both within $\delta$ of one. By \eqref{eq:directtail}
+and independence,
+\[
+   \E[(F_i^2+\delta^2)\mathbf1_{N^c}]\le C e^{-c m_i^{1/6}}v_i .
+\]
+Indeed when one radius is exceptional, the other squared deviation
+costs $v_i$ times that exceptional probability, itself exponentially
+small by \eqref{eq:directtail} after division by $\delta^2$.
+The predictor equal to the conditional mean of $F_i$ given
+$\mathcal F,N$, taken to be zero on null events, has magnitude
+at most $2\delta$. Comparing its squared error with
+\eqref{eq:extrares} and using $u\le L_i$ gives
+\[
+   \E[\Pr(N\mid\mathcal F)\Var(F_i\mid\mathcal F,N)]
+                                  \ge c v_i/(1+u)
+\]
+for sufficiently large $m_i$.
+
+Given $\mathcal F,W_i$ the symbol probabilities are obtained by
+averaging the channel against $f_i$. On $N$, for $m_i$ large we
+have $\delta\le h_{L_i}/4$, so every bump lies on the descending ramp at positive
+coordinates of the density. For $j>0$ put $h=h_j$,
+$A=\int x\chi(x)\,dx$ and $B=\int\chi(x)\,dx$. The probability
+of symbol $j$ is then
+\begin{align*}
+ P_j&=\frac14\left(h^2+\frac{h^2 A+h B F_i/2}{b_i b'_i}\right)\\
+    &=\frac{h^2(1+A)}4+\frac h4(B/2-h A)F_i+
+                  O\big(h\delta(|b_i-1|+|b'_i-1|)\big),
+\end{align*}
+using $b_i b'_i=1+F_i+(b_i-1)(b'_i-1)$. Here $P_j\le C h^2$
+and the linear coefficient is at least $ch$ since $h\le1/16$
+and $A\le2B$.
+
+As $N$ is determined by $W_i$, we may retain just the conditional
+information on $N$ by the chain rule. For each symbol the Jensen
+gap of $x\log x$ there is at least the conditional variance of
+$P_j$ divided by $C h_j^2$, by the second derivative.
+Using $\Var(U+V)\ge\Var(U)/2-\Var V$ in the expansion gives
+\[
+ I(Z_{ia};W_i\mid\mathcal F)\ge
+    \sum_{j=1}^{L_i}\left(\frac{c v_i}{1+u}-C\delta^2 v_i\right)
+                     \ge\frac{c' L_i v_i}{1+u}.
+\]
+Here the error is absorbed since $\delta^2(1+L_i)$ tends to zero.
+Summing over $a$ with $u=L_i a/m_i$ and comparing with the
+integral gives $J\ge c\sum_i m_i\log(1+L_i)v_i$ by
+\eqref{eq:extrachain}. The bounds at the start of this section
+now give \eqref{eq:extra} after increasing the absolute size
+threshold. When all $v_i$ vanish, $P$ is a box as in
+Theorem~\ref{thm:direct}, and conversely boxes give equality.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{FMS}
+M.~Fradelizi and F.~Mar\'in Sola, \emph{Entropy, slicing problem
+and functional Mahler's conjecture}, 2024,
+\href{https://arxiv.org/abs/2406.07406}{arXiv:2406.07406}.
+
+\bibitem{Goel2026RI}
+D.~Goel, \emph{Random Midpoint Intersections Reduce the Symmetric Cube
+Conjecture and Satisfy a Sharp Local Bound Near Parallelepipeds},
+version~2, 2026,
+\href{https://doi.org/10.5281/zenodo.25695130}{doi:10.5281/zenodo.25695130}.
+
+\bibitem{Goel2026LS}
+D.~Goel, \emph{Coordinate Boxes Uniquely Maximize the Isotropic Constant
+Among Unconditional Bodies with Long Sections and Small or Rare Excess},
+2026,
+\href{https://doi.org/10.5281/zenodo.25695673}{doi:10.5281/zenodo.25695673}.
+\end{thebibliography}
+\end{document}
