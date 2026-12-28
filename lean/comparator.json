@@ -1,0 +1,19 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "BlockMax.sharp_cube",
+    "BlockMax.isotropic_constant",
+    "BlockMax.common_variance",
+    "BlockMax.midpoint_comparisons",
+    "BlockMax.polytope_asymptotics",
+    "BlockMax.midpoint_gain",
+    "BlockMax.sharp_order"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

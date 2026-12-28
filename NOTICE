@@ -1,0 +1,36 @@
+Third-party notices for the Lean formalization
+
+The seven files under lean/BlockMax/Support/CubeLocal/Brunn/PDEFoundation/
+contain selected declarations from mathschaeffner/EllipticRegularityLean, with revised
+imports, paths and module headers. The original Apache-2.0 terms apply.
+See licenses/LICENSE.elliptic and the original source links in each file.
+
+https://github.com/mathschaeffner/EllipticRegularityLean/tree/1e29da02bcc6e3c2359a5b8e0559e76d02ec4002/PDEFoundation
+
+lean/BlockMax/Support/CubeLocal/Brunn/PDEFoundation/Ambient/Basic.lean
+https://github.com/mathschaeffner/EllipticRegularityLean/blob/1e29da02bcc6e3c2359a5b8e0559e76d02ec4002/PDEFoundation/Ambient/Basic.lean
+Apache-2.0, see licenses/LICENSE.elliptic.
+
+lean/BlockMax/Support/CubeLocal/Brunn/PDEFoundation/FunctionalInequalities/PrekopaLeindler/Induction.lean
+https://github.com/mathschaeffner/EllipticRegularityLean/blob/1e29da02bcc6e3c2359a5b8e0559e76d02ec4002/PDEFoundation/FunctionalInequalities/PrekopaLeindler/Induction.lean
+Apache-2.0, see licenses/LICENSE.elliptic.
+
+lean/BlockMax/Support/CubeLocal/Brunn/PDEFoundation/FunctionalInequalities/PrekopaLeindler/LayerCake.lean
+https://github.com/mathschaeffner/EllipticRegularityLean/blob/1e29da02bcc6e3c2359a5b8e0559e76d02ec4002/PDEFoundation/FunctionalInequalities/PrekopaLeindler/LayerCake.lean
+Apache-2.0, see licenses/LICENSE.elliptic.
+
+lean/BlockMax/Support/CubeLocal/Brunn/PDEFoundation/FunctionalInequalities/PrekopaLeindler/OneDim.lean
+https://github.com/mathschaeffner/EllipticRegularityLean/blob/1e29da02bcc6e3c2359a5b8e0559e76d02ec4002/PDEFoundation/FunctionalInequalities/PrekopaLeindler/OneDim.lean
+Apache-2.0, see licenses/LICENSE.elliptic.
+
+lean/BlockMax/Support/CubeLocal/Brunn/PDEFoundation/FunctionalInequalities/PrekopaLeindler/OneDimBounded.lean
+https://github.com/mathschaeffner/EllipticRegularityLean/blob/1e29da02bcc6e3c2359a5b8e0559e76d02ec4002/PDEFoundation/FunctionalInequalities/PrekopaLeindler/OneDimBounded.lean
+Apache-2.0, see licenses/LICENSE.elliptic.
+
+lean/BlockMax/Support/CubeLocal/Brunn/PDEFoundation/FunctionalInequalities/PrekopaLeindler/OneDimNormalized.lean
+https://github.com/mathschaeffner/EllipticRegularityLean/blob/1e29da02bcc6e3c2359a5b8e0559e76d02ec4002/PDEFoundation/FunctionalInequalities/PrekopaLeindler/OneDimNormalized.lean
+Apache-2.0, see licenses/LICENSE.elliptic.
+
+lean/BlockMax/Support/CubeLocal/Brunn/PDEFoundation/FunctionalInequalities/PrekopaLeindler/OneDimSets.lean
+https://github.com/mathschaeffner/EllipticRegularityLean/blob/1e29da02bcc6e3c2359a5b8e0559e76d02ec4002/PDEFoundation/FunctionalInequalities/PrekopaLeindler/OneDimSets.lean
+Apache-2.0, see licenses/LICENSE.elliptic.
